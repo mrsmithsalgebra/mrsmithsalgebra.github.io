@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d"><meta name="description" content="VELORA — your personal web space.">
+<title>VELORA — Start Page</title><link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+:root{--v-accent:#a999ff}
+:root:has(#accentSelect option[value=red]:checked){--v-accent:#ff5d6c}
+:root:has(#accentSelect option[value=cyan]:checked){--v-accent:#62e3ee}
+:root:has(#accentSelect option[value=pink]:checked){--v-accent:#ff82c8}
+html,body{margin:0!important;padding:0!important;min-height:100%;background:#07070a!important;color:#f3f2f8}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 38%,color-mix(in srgb,var(--v-accent) 16%,transparent),transparent 75%)}
+body .browser-frame{position:relative;margin:0!important;width:100%!important;max-width:none!important;min-height:100dvh;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+body .browser-toolbar,body .sidebar,body .main{background:transparent!important;box-shadow:none!important;border-color:#ffffff0d!important}
+body .settings-card,body .library-list>*,body .category-grid>*{background:#ffffff06!important;border:1px solid #ffffff10!important;border-radius:18px!important;box-shadow:none!important}
+body .side-caption,body .engine-mini,body .side-footer,body .main-footer,body .section-kicker{display:none!important}
+
+/* Home: wordmark, search, quick access. Nothing else. */
+body #view-home.active{display:flex!important;flex-direction:column;align-items:center;box-sizing:border-box;width:100%;max-width:none;min-height:100dvh;margin:0;padding:24px 20px}
+#view-home .v-center{margin:auto;width:min(580px,100%);display:flex;flex-direction:column;align-items:center}
+#view-home .v-mark{margin:0 0 52px;width:min(460px,86%);line-height:0}
+#view-home .v-mark svg{width:100%;overflow:visible;filter:drop-shadow(0 0 22px color-mix(in srgb,var(--v-accent) 45%,transparent))}
+#view-home .search-wrap{box-sizing:border-box;width:100%;height:58px;margin:0;padding:0 24px;display:flex;align-items:center;gap:14px;border-radius:99px;border:1px solid #ffffff17;background:#ffffff09;backdrop-filter:blur(20px);box-shadow:0 18px 60px #0008;transition:border-color .4s,box-shadow .4s,background .4s}
+#view-home .search-wrap:focus-within{border-color:color-mix(in srgb,var(--v-accent) 70%,transparent);background:#ffffff0e;box-shadow:0 0 0 4px color-mix(in srgb,var(--v-accent) 14%,transparent),0 18px 70px color-mix(in srgb,var(--v-accent) 22%,transparent)}
+#view-home .search-wrap span{font-size:21px;color:#ffffff70}
+#view-home #homeSearch{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:300 16px system-ui,sans-serif}
+#view-home #shortcutGrid{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;margin:20px 0 0}
+#view-home #shortcutGrid>*{display:flex!important;flex-direction:row!important;align-items:center;gap:7px;width:auto!important;min-width:0!important;height:32px!important;min-height:0!important;margin:0!important;padding:0 13px!important;border-radius:99px!important;border:1px solid #ffffff0f!important;background:#ffffff06!important;box-shadow:none!important;color:#c9c7d4!important;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+#view-home #shortcutGrid>*:is(:hover,:focus-visible){background:#ffffff12!important;border-color:var(--v-accent)!important;color:#fff!important}
+#view-home #shortcutGrid>* *{position:static!important;width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:12px!important;line-height:18px!important;color:inherit!important}
+#view-home #shortcutGrid :is(img,svg){width:15px!important;height:15px!important}
+#view-home #shortcutGrid :is(small,p){display:none!important}
+.v-dock{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.v-dock button{background:none;border:0;padding:8px 12px;font:400 12px system-ui,sans-serif;color:#ffffff59;cursor:pointer;transition:color .3s}
+.v-dock button:is(:hover,:focus-visible){color:#fff}
+</style>
+</head>
+<body>
+<div class="browser-frame">
+  <div class="browser-top">
+    <div class="window-dots"><i></i><i></i><i></i></div>
+    <div class="tab-strip"><div class="tab active-tab"><span class="tab-mark">V</span> VELORA <button aria-label="Close tab">×</button></div><button class="new-tab" aria-label="New tab">＋</button></div>
+    <div class="top-right"><span class="top-status"><i></i> SCRAMJET SESSION</span><button class="top-icon" id="quickSettings" title="Settings">⚙</button></div>
+  </div>
+  <div class="browser-toolbar">
+    <div class="browser-controls"><button id="menuBtn" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button><button id="backBtn" title="Back" aria-label="Back">‹</button><button id="forwardBtn" title="Forward" aria-label="Forward">›</button><button id="reloadBtn" title="Reload" aria-label="Reload">↻</button><button id="homeBtn" title="Home" aria-label="Home">⌂</button></div>
+    <form class="address-form" id="addressForm"><span class="lock">⌕</span><input id="addressInput" autocomplete="off" placeholder="Search the web or enter an address"><span class="address-hint">CTRL + L</span></form>
+    <button class="toolbar-action" id="starBtn" title="Favorite this page">☆</button><button class="toolbar-action" data-go="settings" title="Settings">⚙</button><button class="toolbar-action" id="exportBtn" title="Export workspace">⇧</button>
+    <button class="toolbar-action" id="importBtn" title="Import workspace">⇩</button>
+    <input id="importFile" type="file" accept="application/json" hidden>
+    <div class="profile-dot">V</div>
+  </div>
+
+  <nav id="favBar" aria-label="Favorites"></nav>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><img src="assets/logo.svg" width="31" height="31" alt=""><span>VELORA<small>PERSONAL BROWSER</small></span></div>
+      <div class="side-caption">YOUR SPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-glyph">⌂</span>Home <kbd>⌘1</kbd></button>
+        <button class="nav-item" data-view="movies"><span class="nav-glyph">▣</span>Movies</button>
+        <button class="nav-item" data-view="comics"><span class="nav-glyph">▤</span>Comics</button>
+        <button class="nav-item" data-view="games"><span class="nav-glyph">◈</span>Games</button>
+        <button class="nav-item" data-view="library"><span class="nav-glyph">▥</span>Library</button>
+      </nav>
+      <div class="side-caption side-caption-bottom">PREFERENCES</div>
+      <button class="nav-item" data-view="settings"><span class="nav-glyph">⚙</span>Settings</button>
+      <div class="sidebar-spacer"></div>
+      <div class="engine-mini"><div class="engine-mini-icon">◉</div><div><small>ACTIVE ENGINE</small><b id="sidebarEngine">SCRAMJET</b></div><span class="engine-dot"></span></div>
+      <div class="side-footer">VELORA V6.0 <span>•</span> ORBIT</div>
+    </aside>
+
+    <main class="main">
+      <section class="view active" id="view-home">
+        <div class="v-center">
+          <h1 class="v-mark" aria-label="VELORA">
+            <svg viewBox="-6 -6 702 112" aria-hidden="true">
+              <defs><linearGradient id="silk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="690" y2="100" spreadMethod="reflect">
+                <stop offset="0" stop-color="#fff"/><stop offset=".55" style="stop-color:var(--v-accent)"/><stop offset="1" stop-color="#fff"/>
+                <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1380 200" dur="12s" repeatCount="indefinite"/>
+              </linearGradient></defs>
+              <path fill="none" stroke="url(#silk)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M0 0L45 100L90 0 M132 0H196M132 50H190M132 100H196 M238 0V100H298 M342 50a50 50 0 1 0 100 0a50 50 0 1 0-100 0 M484 100V0H529a27 27 0 0 1 0 54H484M524 54L558 100 M600 100L645 0L690 100"/>
+            </svg>
+          </h1>
+          <div class="search-wrap"><span>⌕</span><input id="homeSearch" placeholder="Search or type a URL" aria-label="Search or type a URL" autocomplete="off" autofocus></div>
+          <div class="shortcut-grid" id="shortcutGrid"></div>
+        </div>
+        <nav class="v-dock" aria-label="Sections"><button data-go="movies">Movies</button><button data-go="comics">Comics</button><button data-go="games">Games</button><button data-go="library">Library</button><button data-go="settings">Settings</button></nav>
+        <span hidden><b id="shortcutCount">0</b><b id="libraryCount">0</b></span>
+      </section>
+
+      <section class="view" id="view-movies"><div class="page-heading"><span class="section-kicker">YOUR WATCH SPACE / 02</span><h1>Movies<span>.</span></h1><p>Film destinations, discovery tools and your watchlist.</p></div><button class="outline-btn" data-add="movies">＋ Add</button><div class="category-grid" id="movieCards"></div></section>
+      <section class="view" id="view-comics"><div class="page-heading"><span class="section-kicker">PANELS & STORIES / 03</span><h1>Comics<span>.</span></h1><p>Reading destinations and comic collections.</p></div><button class="outline-btn" data-add="comics">＋ Add</button><div class="category-grid" id="comicCards"></div></section>
+      <section class="view" id="view-games"><div class="page-heading"><span class="section-kicker">PRESS START / 04</span><h1>Games<span>.</span></h1><p>Game portals, launchers and places to discover something new.</p></div><button class="outline-btn" data-add="games">＋ Add</button><div class="category-grid" id="gameCards"></div></section>
+      <section class="view" id="view-library"><div class="page-heading"><span class="section-kicker">SAVED FOR LATER / 05</span><h1>Library<span>.</span></h1><p>Your own collection of places around the web.</p></div><div class="toolbar"><input id="librarySearch" type="search" placeholder="Filter saved destinations…"><button class="primary-btn" id="addEntryBtn">＋ ADD DESTINATION</button></div><div class="library-list" id="libraryList"></div></section>
+
+      <section class="view" id="view-settings"><div class="page-heading"><h1>Settings<span>.</span></h1></div><div class="set"><article class="settings-card"><h3>Appearance</h3><label class="setting-row"><span><b>Accent colour</b></span><select id="accentSelect"><option value="violet">Ultraviolet</option><option value="red">GX red</option><option value="cyan">Cyber cyan</option><option value="pink">Hot pink</option></select></label><label class="setting-row"><span><b>Compact layout</b></span><input type="checkbox" id="compactToggle"></label><label class="setting-row"><span><b>Animated background</b></span><input type="checkbox" id="bgToggle"></label><label class="setting-row"><span><b>Custom cursor and trail</b></span><input type="checkbox" id="curToggle"></label></article><article class="settings-card"><h3>Search and tabs</h3><label class="setting-row"><span><b>Search engine</b></span><select id="searchSelect"><option value="google">Google</option><option value="ddg">DuckDuckGo</option><option value="bing">Bing</option><option value="brave">Brave</option></select></label><p class="settings-note">Alt+T new tab, Alt+W close tab, Ctrl+L address bar.</p></article><article class="settings-card"><h3>Home shortcuts</h3><div id="shortcutManager"></div><button class="outline-btn" id="addShortcut">Add shortcut</button></article><article class="settings-card"><h3>History</h3><div id="historyList"></div><button class="outline-btn" id="clearHistory">Clear history</button></article><article class="settings-card"><h3>Connection</h3><button class="outline-btn" id="testBackend">Test connection</button><div class="health-result" id="healthResult" role="status">Not checked yet.</div></article><article class="settings-card"><h3>Your data</h3><button class="outline-btn" onclick="document.getElementById('exportBtn').click()">Export backup</button> <button class="outline-btn" onclick="document.getElementById('importBtn').click()">Import backup</button> <button class="danger-btn" id="resetData">Reset everything</button></article></div></section>
+<section class="view proxy-view" id="view-proxy" aria-label="Scramjet browser">
+        <div class="proxy-heading"><div><span class="section-kicker">PROXY SESSION / SCRAMJET</span><h1 id="proxyTitle">Browsing session<span>.</span></h1><p id="proxyStatus">Connecting…</p></div><button class="outline-btn" id="closeProxy">← HOME</button></div>
+        <div class="proxy-frame-wrap" id="proxyStage" aria-live="polite"></div>
+      </section>
+      <footer class="main-footer"><span>VELORA <b>V6</b> / PERSONAL BROWSER CONCEPT</span><span>MAKE YOURSELF AT HOME <i>✦</i></span></footer>
+    </main>
+  </div>
+</div>
+<dialog id="entryDialog" class="modal"><form method="dialog" id="entryForm"><div class="modal-head"><div><span class="section-kicker">LIBRARY ITEM</span><h3 id="dialogTitle">Add destination</h3></div><button class="close-modal" value="cancel">×</button></div><label>Name<input id="entryName" required maxlength="60" placeholder="My reading list"></label><label>URL<input id="entryUrl" required type="url" placeholder="https://example.com"></label><label>Category<select id="entryCategory"><option>General</option><option>Movies</option><option>Comics</option><option>Games</option><option>Tools</option></select></label><label>Collection<select id="entrySection"><option value="shortcuts">Quick access</option><option value="movies">Movies</option><option value="comics">Comics</option><option value="games">Games</option><option value="bookmarks">Favorites</option></select></label><div class="button-row"><button class="outline-btn" value="cancel">CANCEL</button><button class="primary-btn" id="submitEntry" value="default">SAVE ENTRY</button></div></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="scram/scramjet.all.js"></script>
+<script src="baremux/index.js"></script>
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
+<style>
+.view:not(.active){display:none!important}
+body:has(#view-movies.active){--v-accent:#ff5d6c}
+body:has(#view-comics.active){--v-accent:#ffb347}
+body:has(#view-games.active){--v-accent:#62e3ee}
+body::before{inset:-20%;background:radial-gradient(40% 35% at 30% 30%,color-mix(in srgb,var(--v-accent) 24%,transparent),transparent 70%),radial-gradient(35% 40% at 72% 66%,#3b5bff2b,transparent 70%),radial-gradient(30% 30% at 64% 22%,#ff4fa51f,transparent 70%);animation:v-drift 16s ease-in-out infinite alternate}
+@keyframes v-drift{to{transform:translate(6%,-4%) rotate(9deg) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+body .browser-frame{z-index:1}
+#v-stars,#v-trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#v-trail{z-index:9999}
+html.v-cur,html.v-cur *{cursor:none!important}
+html.v-cur dialog[open],html.v-cur dialog[open] *,html.v-cur:has(#view-proxy.active) *{cursor:auto!important}
+body:has(#view-proxy.active) :is(#v-stars,#v-trail),body:has(dialog[open]) #v-trail{display:none}
+</style>
+<canvas id="v-stars" aria-hidden="true"></canvas><canvas id="v-trail" aria-hidden="true"></canvas>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const sc=$('v-stars'),tc=$('v-trail'),s=sc.getContext('2d'),t=tc.getContext('2d');
+const fine=matchMedia('(pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,stars,pts=[],hot=false;const m={x:-99,y:-99},r={x:-99,y:-99};
+const size=()=>{const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;
+  for(const [c,x] of [[sc,s],[tc,t]]){c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+  stars=Array.from({length:Math.min(150,W*H/8000|0)},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*.8+.2}))};
+size();addEventListener('resize',size);
+if(fine){
+  addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY;hot=!!e.target.closest('a,button,input,select,label')});
+  document.documentElement.addEventListener('pointerleave',()=>{m.x=r.x=-99;pts=[]})}
+const dot=(x,px,py,rad)=>{x.beginPath();x.arc(px,py,rad,0,7)};
+(function frame(){
+  const c=getComputedStyle(document.body).getPropertyValue('--v-accent').trim()||'#a999ff';
+  s.clearRect(0,0,W,H);
+  for(const a of stars){
+    if(!calm){a.y-=a.z*.25;if(a.y<0)a.y=H}
+    s.globalAlpha=a.z*.8;s.fillStyle=a.z>.7?c:'#fff';
+    dot(s,a.x+(m.x<0?0:(W/2-m.x)*a.z*.03),a.y,a.z*1.6);s.fill()}
+  t.clearRect(0,0,W,H);
+  if(m.x>=0){
+    if(r.x<0){r.x=m.x;r.y=m.y}
+    r.x+=(m.x-r.x)*.28;r.y+=(m.y-r.y)*.28;
+    t.strokeStyle=c;t.lineCap='round';
+    if(!calm){pts.unshift({x:r.x,y:r.y});pts.length=Math.min(pts.length,24);
+      for(let i=1;i<pts.length;i++){const f=1-i/pts.length;t.globalAlpha=f*.6;t.lineWidth=f*8;
+        t.beginPath();t.moveTo(pts[i-1].x,pts[i-1].y);t.lineTo(pts[i].x,pts[i].y);t.stroke()}}
+    t.globalAlpha=1;t.lineWidth=1.5;dot(t,r.x,r.y,hot?22:13);t.stroke();
+    t.fillStyle='#fff';dot(t,m.x,m.y,hot?2:4);t.fill()}
+  requestAnimationFrame(frame)})();
+})();
+</script>
+<style>
+body .browser-frame{display:flex!important;flex-direction:column;height:100dvh!important;min-height:0;overflow:hidden}
+body .window-dots,body .top-right,body .sidebar,#menuBtn,.profile-dot,#exportBtn,#importBtn,.proxy-heading h1,.proxy-heading .section-kicker,#closeProxy{display:none!important}
+.tab-strip{flex:1;min-width:0;overflow-x:auto}
+.tab-strip .tab{display:flex!important;min-width:90px;max-width:200px;cursor:pointer}
+.tab span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#favBar{display:none;position:relative;gap:6px;padding:6px 14px;overflow-x:auto;white-space:nowrap;font-size:12px;color:#ffffff66}
+body:has(#view-home.active) #favBar{display:flex}
+#favBar button{background:#ffffff0b;border:0;border-radius:99px;color:#ddd;padding:5px 12px}
+body .app-layout{display:block!important;flex:1;min-height:0;height:auto!important}
+body .main{height:100%!important;overflow:auto;margin:0!important;padding:0!important;width:100%!important;max-width:none!important}
+body #view-home.active{min-height:100%}
+body #view-proxy.active{display:flex!important;flex-direction:column;height:100%;margin:0!important;padding:0!important;max-width:none!important}
+.proxy-heading{margin:0!important}.proxy-heading p{margin:0;padding:6px 14px}.proxy-heading p:empty{display:none}
+#proxyStage{flex:1;min-height:0;height:auto!important;margin:0!important;border:0!important;border-radius:0!important}
+#proxyStage iframe{width:100%;height:100%;border:0;background:#fff}
+#proxyStage iframe[hidden]{display:none!important}
+.main>.view:not(#view-home,#view-proxy){box-sizing:border-box;max-width:680px;margin:0 auto;padding:28px 20px}
+body .category-grid,body .library-list{display:flex!important;flex-direction:column;gap:0;margin-top:16px}
+body .library-card{display:flex!important;align-items:center;gap:14px;min-height:0!important;padding:12px 4px!important;border-width:0 0 1px!important;border-radius:0!important;background:none!important}
+.library-card-info{flex:1;min-width:0;overflow:hidden}.library-card-info :is(b,small){display:block}.library-card-info span{display:none}
+.library-card-actions{display:flex;gap:4px;margin:0!important;position:static!important}
+.set{display:grid;gap:14px}.set .settings-card{padding:20px}
+#historyList{display:flex;flex-direction:column;max-height:200px;overflow:auto;margin-bottom:10px}
+#historyList button{background:none;border:0;color:#bbb;text-align:left;padding:5px 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:none}
+html:not(.v-cur) #v-trail,body.no-bg #v-stars,body.no-bg::before{display:none}
+</style>
+<style>
+body .browser-top{display:flex!important;align-items:center;height:44px!important;margin:0;padding:6px 12px 0!important;border:0!important;background:none!important}
+body .tab-strip{display:flex;align-items:center;gap:4px;height:36px;margin:0}
+body .tab-strip .tab{align-items:center;gap:8px;box-sizing:border-box;height:34px;min-width:130px;margin:0;padding:0 6px 0 14px;border:0;border-radius:12px;background:#ffffff08;color:#aaa7b8;font:12px system-ui,sans-serif}
+body .tab-strip .active-tab{background:#ffffff16;color:#fff}
+body .tab-strip button{flex:none;width:26px;height:26px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:inherit;font-size:15px}
+body .tab .tab-mark,body .address-hint,body .address-form .lock{display:none}
+body .browser-toolbar{display:flex!important;align-items:center;gap:6px;height:auto!important;margin:0;padding:8px 12px!important;border:0!important;border-bottom:1px solid #ffffff0f!important}
+body .browser-controls{display:flex;gap:2px;margin:0}
+body .browser-controls button,body .toolbar-action{display:grid;place-items:center;flex:none;width:34px;height:34px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:#d8d5e6;font:17px system-ui}
+body :is(.browser-controls button,.toolbar-action,.tab-strip button):hover{background:#ffffff14}
+body .browser-controls button:disabled{opacity:.3}
+body .address-form{max-width:none!important;flex:1;display:flex;align-items:center;box-sizing:border-box;min-width:0;height:36px;margin:0;padding:0 16px;border:1px solid #ffffff17;border-radius:99px;background:#ffffff0a}
+body .address-form:focus-within{border-color:var(--v-accent)}
+body #addressInput{flex:1;width:100%;min-width:0;border:0;outline:0;background:none;color:#fff;font:13px system-ui}
+</style>
+<style>
+body .app-layout{display:flex!important;flex-direction:column}
+body .main{display:flex!important;flex-direction:column;flex:1;min-height:0}
+body .main>.view{width:100%;flex-shrink:0}
+body #view-home.active{flex:1 0 auto;justify-content:center;min-height:0}
+body #view-home .v-center{margin:0 auto}
+body #view-home .v-dock{margin-top:22px}
+body #view-proxy.active{flex:1 1 0;min-height:0}
+</style>
+</body></html>
