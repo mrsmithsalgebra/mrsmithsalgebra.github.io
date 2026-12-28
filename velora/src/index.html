@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velora V5</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><img src="logo.svg" alt="Velora">
+<a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home</a>
+<a href="#games"><svg viewBox="0 0 24 24"><path d="M7 7h10c4 0 6 11 3 11l-4-3H8l-4 3C1 18 3 7 7 7zM8 9v4M6 11h4M16 11h1"/></svg>Games</a>
+<a href="#tv"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 3l4 4 4-4"/></svg>TV</a>
+<a href="#comics"><svg viewBox="0 0 24 24"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg>Comics</a>
+</nav>
+<main>
+<section id="home">
+  <div class="hero">
+    <div class="floor"></div>
+    <h1>Velora</h1>
+    <form id="go"><input id="address" placeholder="Search the web or type an address" aria-label="Search or web address" required><button>Go</button></form>
+    <p id="status" role="status"></p>
+  </div>
+  <div class="cols">
+    <div>
+      <h2>Speed dial</h2>
+      <div id="dial" class="grid"></div>
+      <h2>Jump in</h2>
+      <div class="covers">
+        <button class="cover c1" data-play="playSnake"><b>Snake</b><span>Beat your best score</span></button>
+        <button class="cover c2" data-play="playReact"><b>Reaction test</b><span>Test your reflexes</span></button>
+        <a class="cover c3" href="#tv"><b>TV</b><span>Watch open movies</span></a>
+        <a class="cover c4" href="#comics"><b>Comics</b><span>Read free comics</span></a>
+      </div>
+    </div>
+    <aside>
+      <div class="widget"><strong id="clock"></strong><span id="date"></span></div>
+      <div class="widget"><h3>Frame rate</h3><strong id="fps">0</strong><canvas id="graph" width="220" height="50"></canvas></div>
+      <div class="widget"><h3>Snake best</h3><strong id="best">0</strong></div>
+      <div class="widget"><h3>Theme</h3><div id="themes"></div></div>
+    </aside>
+  </div>
+</section>
+<section id="games">
+  <h2>Games</h2>
+  <div class="grid"><button id="playSnake">Snake (arrow keys)</button><button id="playReact">Reaction test</button></div>
+  <canvas id="snake" width="400" height="400" hidden></canvas>
+  <button id="pad" hidden></button>
+</section>
+<section id="tv"><h2>TV</h2><iframe id="player" title="Video player" allowfullscreen></iframe><div id="shows" class="grid"></div></section>
+<section id="comics"><h2>Comics</h2><div id="books" class="grid"></div></section>
+</main>
+<div id="browser" hidden><button id="close">Back to Velora</button></div>
+<script src="baremux/index.js"></script>
+<script src="scram/scramjet.all.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>
