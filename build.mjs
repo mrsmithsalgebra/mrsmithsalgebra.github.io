@@ -1,7 +1,13 @@
 import { cpSync, rmSync, existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import sharp from "sharp";
+
+// Get any missing icons first. The downloader deletes itself once it is done.
+if (existsSync("get_icons.mjs")) await import("./get_icons.mjs");
 rmSync("site", { recursive: true, force: true });
 cpSync("src", "site", { recursive: true });
+// The front page is the algebra page (root index.html); the app moves to app.html
+cpSync("src/index.html", "site/app.html");
+cpSync("index.html", "site/index.html");
 for (const [pkg, dir] of [["scramjet", "scram"], ["bare-mux", "baremux"], ["libcurl-transport", "libcurl"]])
   cpSync(`node_modules/@mercuryworkshop/${pkg}/dist`, `site/${dir}`, { recursive: true });
 
@@ -59,10 +65,9 @@ if (!existsSync("games/velora-catalog.json")) {
       const id = file.split(" - ")[0];
       const own = mine.get(clean(file.replace(/\.html$/, ""))) ?? mine.get(id) ?? mine.get(clean(name));
       if (own) used++;
-      // Yours first, then the online cover (194 has none, so it gets a letter)
+      // Pictures come only from your own site; a game with none gets a letter
       const icon = own ? `icons/${encodeURIComponent(small.get(own))}`
-        : id === "194" ? tile(name[0].toUpperCase())
-        : `https://cdn.jsdelivr.net/gh/gn-math/covers@main/${id}.png`;
+        : tile(name[0].toUpperCase());
       return { name, file, icon };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
