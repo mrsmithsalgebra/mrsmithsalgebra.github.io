@@ -116,6 +116,7 @@ body #view-home.active{display:flex!important;flex-direction:column;align-items:
 </div>
 <dialog id="entryDialog" class="modal"><form method="dialog" id="entryForm"><div class="modal-head"><div><span class="section-kicker">LIBRARY ITEM</span><h3 id="dialogTitle">Add destination</h3></div><button class="close-modal" value="cancel">×</button></div><label>Name<input id="entryName" required maxlength="60" placeholder="My reading list"></label><label>URL<input id="entryUrl" required type="url" placeholder="https://example.com"></label><label>Category<select id="entryCategory"><option>General</option><option>Movies</option><option>Comics</option><option>Games</option><option>Tools</option></select></label><label>Collection<select id="entrySection"><option value="shortcuts">Quick access</option><option value="games">Games</option><option value="bookmarks">Favorites</option></select></label><div class="button-row"><button class="outline-btn" value="cancel">CANCEL</button><button class="primary-btn" id="submitEntry" value="default">SAVE ENTRY</button></div></form></dialog>
 <div class="toast" id="toast" role="status"></div>
+<script src="scramjet-db.js"></script>
 <script src="scram/scramjet.all.js"></script>
 <script src="baremux/index.js"></script>
 <script src="config.js"></script>

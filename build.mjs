@@ -1,4 +1,4 @@
-import { cpSync, rmSync, existsSync, readdirSync, writeFileSync } from "node:fs";
+import { cpSync, rmSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 rmSync("site", { recursive: true, force: true });
 cpSync("src", "site", { recursive: true });
 for (const [pkg, dir] of [["scramjet", "scram"], ["bare-mux", "baremux"], ["libcurl-transport", "libcurl"]])
@@ -6,6 +6,21 @@ for (const [pkg, dir] of [["scramjet", "scram"], ["bare-mux", "baremux"], ["libc
 
 // Games library
 cpSync("games", "site/games", { recursive: true });
+
+// The downloaded games carry a hidden ad script that injects itself into the main page
+// (it loads code from bellnewyork.org). Remove it from the published copies.
+let cleaned = 0;
+for (const file of readdirSync("site/games")) {
+  if (!file.endsWith(".html")) continue;
+  const path = `site/games/${file}`;
+  const html = readFileSync(path, "utf8");
+  const safe = html.replace(/<script data-r="[0-9a-f]{6}">[\s\S]*?<\/script>/g, "");
+  if (safe !== html) {
+    writeFileSync(path, safe);
+    cleaned++;
+  }
+}
+console.log(`Removed the hidden ad script from ${cleaned} games`);
 if (existsSync("icons")) cpSync("icons", "site/icons", { recursive: true });
 
 // Make the game list from the games folder, unless you already have your own

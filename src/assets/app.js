@@ -230,42 +230,114 @@
       `).join("");
   }
 
-  async function ensureProxy() {
-    if (proxyReady) return proxyReady;
+  const sleep = ms => new Promise(done => setTimeout(done, ms));
 
-    proxyReady = (async () => {
-      const base = new URL("./", location.href).pathname;
-      const { ScramjetController } = window.$scramjetLoadController();
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      sleep(ms).then(() => { throw new Error("timed out"); })
+    ]);
+  }
 
-      proxyController = new ScramjetController({
-        prefix: base + "scramjet/",
-        files: {
-          wasm: base + "scram/scramjet.wasm.wasm",
-          all: base + "scram/scramjet.all.js",
-          sync: base + "scram/scramjet.sync.js"
+  async function connectTransport() {
+    const base = new URL("./", location.href).pathname;
+
+    proxyConnection ||= new window.BareMux.BareMuxConnection(
+      base + "baremux/worker.js"
+    );
+
+    await withTimeout(proxyConnection.setTransport(
+      base + "libcurl/index.mjs",
+      [{ wisp: CONFIG.wisp, websocket: CONFIG.wisp }]
+    ), 10000);
+  }
+
+  async function startProxy() {
+    const base = new URL("./", location.href).pathname;
+    const { ScramjetController } = window.$scramjetLoadController();
+
+    proxyController = new ScramjetController({
+      prefix: base + "scramjet/",
+      files: {
+        wasm: base + "scram/scramjet.wasm.wasm",
+        all: base + "scram/scramjet.all.js",
+        sync: base + "scram/scramjet.sync.js"
+      }
+    });
+
+    await proxyController.init();
+    await navigator.serviceWorker.register(base + "sw.js", { updateViaCache: "none" });
+    await navigator.serviceWorker.ready;
+
+    // On a first visit, give the worker a moment to take control of the page
+    if (!navigator.serviceWorker.controller) {
+      await Promise.race([
+        new Promise(done => navigator.serviceWorker.addEventListener(
+          "controllerchange", done, { once: true }
+        )),
+        sleep(3000)
+      ]);
+    }
+
+    await connectTransport();
+  }
+
+  // Try three times before giving up
+  function ensureProxy() {
+    proxyReady ||= (async () => {
+      for (let attempt = 1; ; attempt++) {
+        try {
+          await withTimeout(startProxy(), 20000);
+          return true;
+        } catch (error) {
+          if (attempt === 3) throw error;
+          console.warn("Proxy start failed, trying again:", error);
+          await sleep(attempt * 1000);
         }
-      });
-
-      await proxyController.init();
-      await navigator.serviceWorker.register(base + "sw.js");
-      await navigator.serviceWorker.ready;
-
-      proxyConnection = new window.BareMux.BareMuxConnection(
-        base + "baremux/worker.js"
-      );
-
-      await proxyConnection.setTransport(
-        base + "libcurl/index.mjs",
-        [{ wisp: CONFIG.wisp, websocket: CONFIG.wisp }]
-      );
-
-      return true;
+      }
     })().catch(error => {
       proxyReady = null;
       throw error;
     });
 
     return proxyReady;
+  }
+
+  // Scramjet shows its own error page when a load fails: retry it automatically
+  async function retryIfFailed(t) {
+    let doc;
+    try { doc = t.frame.frame.contentDocument; } catch { return; }
+    if (!doc?.body || doc.URL === "about:blank") return;
+
+    if (!doc.getElementById("errorTrace")) {
+      t.retries = 0;
+      $("#proxyStatus").textContent = "";
+      return;
+    }
+
+    if (t.retries >= 2) {
+      $("#proxyStatus").textContent =
+        "Still not loading. Press ↻ to try again, or use Settings → Test connection.";
+      return;
+    }
+
+    const attempt = ++t.retries;
+    const shown = doc.getElementById("fetchedURL")?.textContent || "";
+    const url = /^https?:/.test(shown) && !shown.startsWith(location.origin)
+      ? shown
+      : t.url;
+
+    $("#proxyStatus").textContent = "Retrying…";
+    await sleep(attempt * 1000);
+
+    // Second retry also reconnects to the relay server
+    if (attempt === 2) await connectTransport().catch(console.warn);
+
+    // Skip if the tab was closed or moved on while waiting
+    if (tabs.includes(t) && t.frame.frame.contentDocument === doc) {
+      t.loading = url === t.url;
+      t.frame.go(url);
+    }
   }
 
   const newTab = () => ({
@@ -416,10 +488,13 @@
           addRecent(u);
         });
 
+        t.frame.frame.addEventListener("load", () => retryIfFailed(t));
+
         $("#proxyStage").append(t.frame.frame);
       }
 
       t.loading = true;
+      t.retries = 0;
       t.frame.go(t.url);
       $("#proxyStatus").textContent = "";
 
@@ -894,6 +969,8 @@
 
   if (location.protocol === "https:") {
     checkBackend();
+    // Start the proxy early so the first page opens faster
+    if ("serviceWorker" in navigator) ensureProxy().catch(console.warn);
   }
 
 })();
