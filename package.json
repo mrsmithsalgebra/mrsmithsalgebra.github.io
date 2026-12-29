@@ -2,10 +2,14 @@
   "name": "velora",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs", "serve": "npx --yes http-server site -p 8080 -c-1" },
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "npx --yes http-server site -p 8080 -c-1"
+  },
   "dependencies": {
     "@mercuryworkshop/bare-mux": "2.1.9",
     "@mercuryworkshop/libcurl-transport": "1.5.2",
-    "@mercuryworkshop/scramjet": "https://github.com/MercuryWorkshop/scramjet/releases/download/v1.1.0/mercuryworkshop-scramjet-1.1.0.tgz"
+    "@mercuryworkshop/scramjet": "https://github.com/MercuryWorkshop/scramjet/releases/download/v1.1.0/mercuryworkshop-scramjet-1.1.0.tgz",
+    "sharp": "0.35.5"
   }
 }

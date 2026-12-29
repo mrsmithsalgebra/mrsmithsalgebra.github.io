@@ -1,4 +1,5 @@
-import { cpSync, rmSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, rmSync, existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import sharp from "sharp";
 rmSync("site", { recursive: true, force: true });
 cpSync("src", "site", { recursive: true });
 for (const [pkg, dir] of [["scramjet", "scram"], ["bare-mux", "baremux"], ["libcurl-transport", "libcurl"]])
@@ -21,7 +22,23 @@ for (const file of readdirSync("site/games")) {
   }
 }
 console.log(`Removed the hidden ad script from ${cleaned} games`);
-if (existsSync("icons")) cpSync("icons", "site/icons", { recursive: true });
+// Publish small copies of your icons (some originals are over 10 MB). Originals stay as they are.
+const small = new Map();
+if (existsSync("icons")) {
+  mkdirSync("site/icons", { recursive: true });
+  for (const f of readdirSync("icons")) {
+    try {
+      await sharp(`icons/${f}`)
+        .resize({ width: 320, height: 320, fit: "outside", withoutEnlargement: true })
+        .webp({ quality: 75 })
+        .toFile(`site/icons/${f}.webp`);
+      small.set(f, `${f}.webp`);
+    } catch {
+      cpSync(`icons/${f}`, `site/icons/${f}`, { recursive: true });
+      small.set(f, f);
+    }
+  }
+}
 
 // Make the game list from the games folder, unless you already have your own
 if (!existsSync("games/velora-catalog.json")) {
@@ -43,7 +60,7 @@ if (!existsSync("games/velora-catalog.json")) {
       const own = mine.get(clean(file.replace(/\.html$/, ""))) ?? mine.get(id) ?? mine.get(clean(name));
       if (own) used++;
       // Yours first, then the online cover (194 has none, so it gets a letter)
-      const icon = own ? `icons/${encodeURIComponent(own)}`
+      const icon = own ? `icons/${encodeURIComponent(small.get(own))}`
         : id === "194" ? tile(name[0].toUpperCase())
         : `https://cdn.jsdelivr.net/gh/gn-math/covers@main/${id}.png`;
       return { name, file, icon };

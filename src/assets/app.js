@@ -144,6 +144,15 @@
     );
 
     $("#sidebar").classList.remove("open");
+    syncAddressBar();
+  }
+
+  // On the games list the address bar searches games
+  function syncAddressBar() {
+    const input = $("#addressInput");
+    const games = currentView === "games";
+    input.placeholder = games ? "Search games" : "Search the web or enter an address";
+    input.value = games ? $("#gamesSearch").value : tab?.url || "";
   }
 
   function card(item) {
@@ -358,7 +367,7 @@
       `).join("") +
       `<button class="new-tab" aria-label="New tab">＋</button>`;
 
-    $("#addressInput").value = tab.url;
+    syncAddressBar();
 
     $("#starBtn").textContent =
       state.items.some(x =>
@@ -557,6 +566,35 @@
   let gameCatalog = [];
   let activeGame = null;
 
+  let iconWatcher;
+
+  function watchIcons() {
+    iconWatcher?.disconnect();
+    iconWatcher = new IntersectionObserver(entries => {
+      const incoming = [];
+
+      for (const { target, isIntersecting } of entries) {
+        const img = target.querySelector("img");
+
+        if (!isIntersecting) {
+          img.style.opacity = 0;
+          img.removeAttribute("src");
+        } else if (!img.hasAttribute("src")) {
+          img.src = img.dataset.src;
+          incoming.push(img);
+        }
+      }
+
+      // Reveal the batch in one go (never wait more than 1.5s for a slow one)
+      Promise.race([
+        Promise.allSettled(incoming.map(img => img.decode())),
+        sleep(1500)
+      ]).then(() => incoming.forEach(img => { img.style.opacity = 1; }));
+    }, { root: $(".main"), rootMargin: "900px 0px" });
+
+    $$("#gameCards .game-cover").forEach(cover => iconWatcher.observe(cover));
+  }
+
   function renderGameGrid(query = "") {
     const q = query.trim().toLocaleLowerCase();
 
@@ -581,16 +619,18 @@
       >
         <span class="game-cover">
           <img
-            src="${esc(game.icon)}"
+            data-src="${esc(game.icon)}"
             alt=""
-            loading="lazy"
             decoding="async"
+            style="opacity:0"
           >
           <span class="game-play-mark">▶</span>
         </span>
         <span class="game-title">${esc(game.name)}</span>
       </button>
     `).join("");
+
+    watchIcons();
   }
 
   async function loadGameCatalog() {
@@ -640,6 +680,7 @@
 
   $("#addressForm").addEventListener("submit", event => {
     event.preventDefault();
+    if (currentView === "games") return;
     navigate($("#addressInput").value);
   });
 
@@ -661,9 +702,14 @@
     setView("home")
   );
 
-  $("#gamesSearch").addEventListener("input", event =>
-    renderGameGrid(event.target.value)
-  );
+  $(".games-search").style.display = "none";
+
+  $("#addressInput").addEventListener("input", event => {
+    if (currentView !== "games") return;
+    $("#gamesSearch").value = event.target.value;
+    renderGameGrid(event.target.value);
+    $(".main").scrollTop = 0;
+  });
 
   $("#gameBack").addEventListener("click", closeGame);
 
