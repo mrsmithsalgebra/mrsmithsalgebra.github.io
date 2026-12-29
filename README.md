@@ -1,5 +1,5 @@
 # VELORA V6 — Cloudflare-hosted Scramjet build
-
+........................................................
 VELORA is a personal browser-style interface. **The actual Scramjet runtime is hosted in a Cloudflare Container and routed through a Cloudflare Worker.** This is not a link launcher: the address bar calls the Scramjet controller, which creates a proxied browsing frame and uses the Wisp/libcurl transport.
 
 ## Architecture
