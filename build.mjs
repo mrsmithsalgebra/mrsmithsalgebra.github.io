@@ -12,15 +12,28 @@ if (existsSync("icons")) cpSync("icons", "site/icons", { recursive: true });
 if (!existsSync("games/velora-catalog.json")) {
   const tile = letter => "data:image/svg+xml," + encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 138 100"><rect width="138" height="100" fill="#2a0a10"/><text x="69" y="67" text-anchor="middle" font-family="sans-serif" font-size="48" fill="#ff1430">${letter}</text></svg>`);
+  // Your pictures: icons/114.png, icons/2048.png or icons/114 - 2048.png all work
+  const clean = text => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const mine = new Map();
+  if (existsSync("icons")) for (const f of readdirSync("icons")) {
+    const match = f.match(/^(.+)\.(png|jpe?g|webp|gif|svg)$/i);
+    if (match) mine.set(clean(match[1]), f);
+  }
+  let used = 0;
   const games = readdirSync("games")
     .filter(file => file.endsWith(".html"))
     .map(file => {
       const name = file.replace(/^\d+ - /, "").replace(/\.html$/, "").replace(/_ /g, ": ");
       const id = file.split(" - ")[0];
-      // Pictures come from the game pack's cover collection (194 has none, so it keeps a letter)
-      const icon = id === "194" ? tile(name[0].toUpperCase()) : `https://cdn.jsdelivr.net/gh/gn-math/covers@main/${id}.png`;
+      const own = mine.get(clean(file.replace(/\.html$/, ""))) ?? mine.get(id) ?? mine.get(clean(name));
+      if (own) used++;
+      // Yours first, then the online cover (194 has none, so it gets a letter)
+      const icon = own ? `icons/${encodeURIComponent(own)}`
+        : id === "194" ? tile(name[0].toUpperCase())
+        : `https://cdn.jsdelivr.net/gh/gn-math/covers@main/${id}.png`;
       return { name, file, icon };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
   writeFileSync("site/games/velora-catalog.json", JSON.stringify(games));
+  console.log(`${used} of ${games.length} games use pictures from your icons folder`);
 }

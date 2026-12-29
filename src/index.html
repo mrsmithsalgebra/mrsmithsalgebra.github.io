@@ -282,4 +282,9 @@ document.querySelectorAll('#libraryList .library-card').forEach(c=>c.style.displ
 .game-player-bar{flex:none;display:flex;align-items:center;gap:16px;min-height:52px;padding:0 18px;border-bottom:1px solid #ffffff15;background:#0b0a10}.game-player-bar>b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:12px;font-weight:600;color:#e9e4f1}.game-player-bar button{border:1px solid #ffffff18;border-radius:8px;background:#ffffff08;color:#ddd7e9;padding:8px 11px;font:700 9px system-ui;letter-spacing:.7px;cursor:pointer}.game-player-bar button:hover{border-color:var(--v-accent);color:white}.game-player-stage{flex:1;min-height:0;background:#000}.game-player-stage iframe{display:block;width:100%;height:100%;border:0;background:#000}
 @media(max-width:700px){.games-topline{align-items:stretch;flex-direction:column;gap:15px}.games-search{width:auto;max-width:none}.games-grid{grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}.game-player-view.active{height:calc(100dvh - 94px);min-height:420px}.game-player-bar{padding:0 9px;gap:7px}.game-player-bar button{padding:8px}.game-player-bar button span{display:none}.game-title{font-size:10px;padding:8px}.game-cover{aspect-ratio:1.25/1}}
 </style>
+<style>
+/* games, game player, movies and comics fill the screen */
+body .main>.view:is(#view-games,#view-game,#view-frame-movies,#view-frame-comics).active{max-width:none!important;width:100%!important;margin:0!important}
+body .main>.view:is(#view-game,#view-frame-movies,#view-frame-comics).active{flex:1 1 0!important;height:auto!important;min-height:0!important;padding:0!important}
+</style>
 </body></html>
