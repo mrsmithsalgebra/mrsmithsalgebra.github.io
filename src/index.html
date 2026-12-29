@@ -42,6 +42,7 @@ body #view-home.active{display:flex!important;flex-direction:column;align-items:
   <div class="browser-top">
     <div class="window-dots"><i></i><i></i><i></i></div>
     <div class="tab-strip"><div class="tab active-tab"><span class="tab-mark">V</span> VELORA <button aria-label="Close tab">×</button></div><button class="new-tab" aria-label="New tab">＋</button></div>
+    <div id="v-clock"><b></b><span></span></div>
     <div class="top-right"><span class="top-status"><i></i> SCRAMJET SESSION</span><button class="top-icon" id="quickSettings" title="Settings">⚙</button></div>
   </div>
   <div class="browser-toolbar">
@@ -94,7 +95,7 @@ body #view-home.active{display:flex!important;flex-direction:column;align-items:
       <section class="view" id="view-games"><div class="page-heading"><span class="section-kicker">PRESS START / 04</span><h1>Games<span>.</span></h1><p>Game portals, launchers and places to discover something new.</p></div><button class="outline-btn" data-add="games">＋ Add</button><div class="category-grid" id="gameCards"></div></section>
       <section class="view" id="view-library"><div class="page-heading"><span class="section-kicker">SAVED FOR LATER / 05</span><h1>Library<span>.</span></h1><p>Your own collection of places around the web.</p></div><div class="toolbar"><input id="librarySearch" type="search" placeholder="Filter saved destinations…"><button class="primary-btn" id="addEntryBtn">＋ ADD DESTINATION</button></div><div class="library-list" id="libraryList"></div></section>
 
-      <section class="view" id="view-settings"><div class="page-heading"><h1>Settings</h1></div><div class="st"><h2>Search and privacy</h2><label class="setting-row"><span><b>Search engine</b><small>Used when you type something that isn’t an address</small></span><select id="searchSelect"><option value="ddg">DuckDuckGo</option><option value="brave">Brave</option><option value="google">Google</option><option value="bing">Bing</option></select></label><label class="setting-row"><span><b>Save history</b><small>Kept only in this browser</small></span><input type="checkbox" id="histToggle"></label><div id="historyList"></div><button class="outline-btn" id="clearHistory">Clear history</button><h2>Appearance</h2><label class="setting-row"><span><b>Accent color</b><small>Buttons, glow and logo</small></span><select id="accentSelect"><option value="violet">Ultraviolet</option><option value="red">GX red</option><option value="cyan">Cyber cyan</option><option value="pink">Hot pink</option></select></label><label class="setting-row"><span><b>Compact layout</b><small>Tighter spacing</small></span><input type="checkbox" id="compactToggle"></label><label class="setting-row"><span><b>Animated background</b><small>Turn off on slow computers</small></span><input type="checkbox" id="bgToggle"></label><label class="setting-row"><span><b>Custom cursor</b><small>Cursor with a trail</small></span><input type="checkbox" id="curToggle"></label><h2>Home shortcuts</h2><div id="shortcutManager"></div><button class="outline-btn" id="addShortcut">Add shortcut</button><h2>Connection</h2><button class="outline-btn" id="testBackend">Test connection</button><div class="health-result" id="healthResult" role="status">Not checked yet.</div><h2>Your data</h2><p>Alt+T opens a tab, Alt+W closes it, Ctrl+L jumps to the address bar.</p><button class="outline-btn" onclick="document.getElementById('exportBtn').click()">Export backup</button> <button class="outline-btn" onclick="document.getElementById('importBtn').click()">Import backup</button> <button class="danger-btn" id="resetData">Reset everything</button></div></section>
+      <section class="view" id="view-settings"><div class="page-heading"><h1>Settings</h1></div><div class="st"><h2>Search and privacy</h2><label class="setting-row"><span><b>Search engine</b><small>Used when you type something that isn’t an address</small></span><select id="searchSelect"><option value="ddg">DuckDuckGo</option><option value="brave">Brave</option><option value="google">Google</option><option value="bing">Bing</option></select></label><label class="setting-row"><span><b>Save history</b><small>Kept only in this browser</small></span><input type="checkbox" id="histToggle"></label><div id="historyList"></div><button class="outline-btn" id="clearHistory">Clear history</button><h2>Appearance</h2><label class="setting-row"><span><b>Accent color</b><small>Buttons, glow and logo</small></span><select id="accentSelect"><option value="violet">Crimson</option><option value="red">Red</option><option value="cyan">Cyber cyan</option><option value="pink">Hot pink</option></select></label><label class="setting-row"><span><b>Compact layout</b><small>Tighter spacing</small></span><input type="checkbox" id="compactToggle"></label><label class="setting-row"><span><b>Animated background</b><small>Turn off on slow computers</small></span><input type="checkbox" id="bgToggle"></label><label class="setting-row"><span><b>Custom cursor</b><small>Cursor with a trail</small></span><input type="checkbox" id="curToggle"></label><h2>Home shortcuts</h2><div id="shortcutManager"></div><button class="outline-btn" id="addShortcut">Add shortcut</button><h2>Connection</h2><button class="outline-btn" id="testBackend">Test connection</button><div class="health-result" id="healthResult" role="status">Not checked yet.</div><h2>Your data</h2><p>Alt+T opens a tab, Alt+W closes it, Ctrl+L jumps to the address bar.</p><button class="outline-btn" onclick="document.getElementById('exportBtn').click()">Export backup</button> <button class="outline-btn" onclick="document.getElementById('importBtn').click()">Import backup</button> <button class="danger-btn" id="resetData">Reset everything</button></div></section>
 <section class="view proxy-view" id="view-proxy" aria-label="Scramjet browser">
         <div class="proxy-heading"><div><span class="section-kicker">PROXY SESSION / SCRAMJET</span><h1 id="proxyTitle">Browsing session<span>.</span></h1><p id="proxyStatus">Connecting…</p></div><button class="outline-btn" id="closeProxy">← HOME</button></div>
         <div class="proxy-frame-wrap" id="proxyStage" aria-live="polite"></div>
@@ -226,4 +227,34 @@ body #view-proxy.active{flex:1 1 0;min-height:0}
 .v-picks small{display:block;margin-top:4px;color:#aaa7b8}
 </style>
 <style>.v-frame.active{display:flex!important;flex:1;min-height:calc(100dvh - 100px)}.v-frame iframe{flex:1;width:100%;border:0}</style>
+<style>
+:root,:root:has(#accentSelect option[value=red]:checked){--v-accent:#ff1430}
+:root{--accent:#ff1430;--accent2:#b0001c;--glow:#ff143040}
+body{background:#0d0204!important}
+body::before{background:radial-gradient(45% 40% at 28% 22%,#ff143066,transparent 70%),radial-gradient(45% 45% at 74% 72%,#b0001c66,transparent 70%)!important}
+body:has(#view-home.active)::after{content:"";position:fixed;z-index:0;pointer-events:none;left:-30%;right:-30%;bottom:0;height:38vh;background:linear-gradient(#ff1430 2px,transparent 2px) 0 0/48px 48px,linear-gradient(90deg,#ff1430 2px,transparent 2px) 0 0/48px 48px;transform:perspective(280px) rotateX(55deg);transform-origin:bottom;opacity:.4;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);animation:v-drive 1.6s linear infinite}
+body.no-bg::after{display:none}
+@keyframes v-drive{to{background-position:0 48px,0 48px}}
+#silk stop:not(:nth-of-type(2)){stop-color:#8f0016}
+.browser-top{display:flex;align-items:center}
+.browser-top .tab-strip{flex:0 1 auto;min-width:0}
+#v-clock{display:flex;align-items:baseline;gap:10px;margin:0 auto;padding:0 12px;white-space:nowrap;font-family:system-ui,sans-serif}
+#v-clock b{font-weight:300;font-size:20px;text-shadow:0 0 16px #ff1430}
+#v-clock span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#ffb3bc}
+body:not(:has(#view-home.active)) #v-clock{display:none}
+body #view-home #shortcutGrid>*{border-color:#ff143059!important}
+body #view-home .search-wrap{border-color:#ff143080;box-shadow:0 0 30px #ff143033}
+body #view-home .v-dock{gap:10px}
+body #view-home .v-dock button{color:#fff;font-size:13px;padding:10px 22px;border:1px solid #ff143080;border-radius:99px;background:#ff14301a}
+body #view-home .v-dock button:is(:hover,:focus-visible){background:#ff1430;box-shadow:0 0 22px #ff1430}
+@media(prefers-reduced-motion:reduce){body::after{animation:none!important}}
+</style>
+<script>
+(()=>{const c=document.getElementById('v-clock'),tick=()=>{const d=new Date();
+c.firstElementChild.textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+c.lastElementChild.textContent=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})};
+tick();setInterval(tick,1000)})();
+document.getElementById('librarySearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();
+document.querySelectorAll('#libraryList .library-card').forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?'':'none')});
+</script>
 </body></html>
